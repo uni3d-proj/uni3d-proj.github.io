@@ -197,9 +197,26 @@
     io.observe(el);
   }
 
+  // ---------------------------------------------------------------- BibTeX copy button (public page only)
+  function initBibtex() {
+    var btn = document.querySelector('[data-copy-bibtex]'), code = document.querySelector('pre.bibtex code');
+    if (!btn || !code) return;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+    function selectText() {   // fallback: select the entry and try the legacy copy command
+      var r = document.createRange(), s = window.getSelection();
+      r.selectNodeContents(code); s.removeAllRanges(); s.addRange(r);
+      try { if (document.execCommand('copy')) done(); } catch (e) { /* the entry stays selected */ }
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(code.textContent).then(done, selectText);
+      else selectText();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initVideos();
     initNvsComparison();
+    initBibtex();
     if (!webglOK()) {
       document.querySelectorAll('.pc-viewer').forEach(function (el) {
         el.innerHTML = '<div class="pc-status" style="display:flex">WebGL is not available in this browser, so the point clouds cannot be shown.</div>';

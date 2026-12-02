@@ -15,7 +15,30 @@
 }
 
 html { scroll-behavior: smooth; }
-body { font-family: 'Noto Sans', sans-serif; color: #363636; background: #fff; }
+body { font-family: 'Noto Sans', sans-serif; color: #363636; background: #fff; position: relative; isolation: isolate; }
+
+/* Page background (chosen 2026-12-02, "C3b"): a soft orange / green wash at the top (the Uni3D logo colours), a
+   perspective floor grid whose horizon sits behind the title and which is masked out around the title, authors and
+   buttons, and light grey bands behind every other section below the abstract. */
+body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1150px; z-index: -2; pointer-events: none;
+  background: radial-gradient(760px 520px at 10% 0%, rgba(222, 112, 52, .17), transparent 70%),
+              radial-gradient(760px 520px at 90% 6%, rgba(52, 150, 80, .15), transparent 70%);
+  -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+/* outer element: screen-space mask (clear ellipse around the header text, fade in from the horizon, out beside the
+   teaser); inner element: the tilted plane */
+.bg-grid { position: absolute; top: 0; left: 0; right: 0; height: 1000px; z-index: -1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 600px 250px at 50% 175px, transparent 55%, #000 100%),
+                      linear-gradient(transparent 140px, #000 300px, #000 420px, transparent 565px);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 600px 250px at 50% 175px, transparent 55%, #000 100%),
+              linear-gradient(transparent 140px, #000 300px, #000 420px, transparent 565px);
+  mask-composite: intersect; }
+.bg-grid i { position: absolute; top: 150px; left: -60%; right: -60%; height: 430px;
+  background-image: linear-gradient(rgba(70, 80, 100, .22) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(70, 80, 100, .22) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: center top;
+  transform: perspective(620px) rotateX(70deg); transform-origin: 50% 0; }
+#method, #more-recon, #more-nvs { background: #f4f4f6; }
 
 .publication-title { font-family: 'Noto Sans', sans-serif; font-weight: 600; line-height: 1.25; }
 /* Two lines (forced break after "View Synthesis"): the first line is 29.8 em wide, so the size follows the container. */
@@ -114,7 +137,14 @@ body { font-family: 'Noto Sans', sans-serif; color: #363636; background: #fff; }
 .video-card video { width: 100%; height: auto; display: block; border-radius: 6px; background: #000; }
 .video-caption { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; }
 
-.footer { padding: 2rem 1.5rem 3rem; }
+/* BibTeX (public page only) */
+.bibtex-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.bibtex-head .title { margin-bottom: 0 !important; }
+pre.bibtex { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem;
+             font-size: 0.85rem; line-height: 1.6; color: #363636; overflow-x: auto; }
+pre.bibtex code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+.footer { padding: 2rem 1.5rem 3rem; background: #fff; }
 .footer .content { color: var(--muted); font-size: 0.85rem; }
 
 @media screen and (max-width: 768px) {
