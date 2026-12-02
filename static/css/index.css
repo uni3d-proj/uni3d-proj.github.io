@@ -40,6 +40,7 @@ body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; heigh
   transform: perspective(620px) rotateX(70deg); transform-origin: 50% 0; }
 #method, #more-recon, #more-nvs { background: #f4f4f6; }
 
+.project-logo { display: block; width: clamp(3.25rem, 5vw, 4.5rem); height: auto; margin: 0 auto .65rem; }
 .publication-title { font-family: 'Noto Sans', sans-serif; font-weight: 600; line-height: 1.25; }
 /* Two lines (forced break after "View Synthesis"): the first line is 29.8 em wide, so the size follows the container. */
 .title.publication-title { font-size: 2.25rem; }

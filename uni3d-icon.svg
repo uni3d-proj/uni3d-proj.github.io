@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="name desc">
+  <title id="name">Uni3D</title>
+  <desc id="desc">An orange and green isometric U with a separate green image plane floating over its opening.</desc>
+  <g id="shared-base">
+    <path fill="#DC7136" d="M10 39 28 29 45 39V67L64 78 82 67V36L100 26 117 36V88L64 119 10 88Z"/>
+    <path fill="#F7A569" d="M10 39 28 29 45 39 27 49Z"/>
+    <path fill="#AC512A" d="M27 49 45 39V67L27 77Z"/>
+    <path fill="#F7A569" d="M27 77 45 67 64 78 82 67 100 77 64 98Z"/>
+    <path fill="#377D56" d="M82 36 100 46V77L82 67Z"/>
+    <path fill="#7FC393" d="M82 36 100 26 117 36 100 46Z"/>
+    <path fill="#489D63" d="M64 98 100 77V46L117 36V88L64 119Z"/>
+  </g>
+  <path id="novel-view" fill="#489D63" d="M40 30 72 11 89 21 57 40Z"/>
+</svg>
